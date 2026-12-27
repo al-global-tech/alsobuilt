@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Rust + Embedded + SWD/JTAG
 region: Global
-stars: 3057
+stars: 3058
 traits:
   - hardware
   - rust

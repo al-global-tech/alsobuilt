@@ -9,7 +9,7 @@ license: MIT
 stage: Prod
 stack: Python + CAN + DBC
 region: Global
-stars: 2355
+stars: 2356
 traits:
   - hardware
   - cli

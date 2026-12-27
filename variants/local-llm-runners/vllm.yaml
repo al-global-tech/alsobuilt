@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Python + CUDA + C++
 region: US
-stars: 99620
+stars: 99679
 traits:
   - self-hosted
   - open-weights
