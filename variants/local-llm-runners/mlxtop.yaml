@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: Rust + TUI
 region: Global
-stars: 171
+stars: 172
 traits:
   - cli
   - rust
