@@ -1,0 +1,17 @@
+slug: hina-go
+category: mobile-apps
+name: Hina, GO!
+playStore: https://play.google.com/store/apps/details?id=me.shabrov.nihongo
+tagline: Our Android game turns Japanese practice into short chats, vocabulary challenges and kana games.
+arch: Mobile
+model: Standalone
+license: Proprietary
+stage: Prod
+stack: Lua + Solar2D
+region: Global
+stars: 0
+traits:
+  - mobile
+  - gamedev
+x: 0.41
+'y': 0.29
