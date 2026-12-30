@@ -9,7 +9,7 @@ license: MIT
 stage: Proto
 stack: Python + CDP
 region: Global
-stars: 465
+stars: 466
 traits:
   - browser
   - python

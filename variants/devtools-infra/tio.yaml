@@ -9,7 +9,7 @@ license: GPL-3
 stage: Prod
 stack: C + Lua + POSIX
 region: Global
-stars: 3276
+stars: 3275
 traits:
   - cli
   - hardware
