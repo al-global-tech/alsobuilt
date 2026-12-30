@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { platformLabel, popularityLabel, primaryLink, primaryLinkTitle, primaryUrl, sourceLinks } from '../lib/links';
+  import { platformLabel, popularityLabel, primaryLink, sourceLinks } from '../lib/links';
   import type { CatalogIndex, PulseSummary, Variant } from '../lib/types';
   import ListProject from './ListProject.svelte';
   import {
@@ -14,6 +14,7 @@
     type SortMode
   } from '../lib/similarity';
   import { bucketReferrer, trackEvent } from '../lib/analytics';
+  import { projectPath } from '../lib/pages';
 
   interface Props {
     catalog: CatalogIndex;
@@ -883,14 +884,10 @@
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-2 flex-wrap">
                     <a
-                      href={primaryUrl(v)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onclick={() => trackEvent('repo_click', v.category)}
+                      href={projectPath(v)}
                       class="inline-flex items-center gap-1 font-mono font-semibold text-xs text-[var(--fg)] no-underline group-hover:text-[var(--primary)] group-hover:underline"
-                      title={primaryLinkTitle(v)}
                     >
-                      {v.name}<span class="text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" aria-hidden="true">↗</span>
+                      {v.name}
                     </a>
                     {#if isNew}
                       <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold uppercase bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40">
@@ -1070,14 +1067,10 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <a
-                href={primaryUrl(selectedVariant)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick={() => trackEvent('repo_click', selectedVariant.category)}
+                href={projectPath(selectedVariant)}
                 class="inline-flex items-center gap-1 font-mono font-bold text-xs text-[var(--fg)] no-underline hover:text-[var(--primary)] hover:underline"
-                title={primaryLinkTitle(selectedVariant)}
               >
-                {selectedVariant.name}<span class="text-[var(--muted)]" aria-hidden="true">↗</span>
+                {selectedVariant.name}
               </a>
               <span class="font-mono text-[10px] text-[var(--muted)]">{selectedVariant.arch} · {selectedVariant.stack} · {selectedVariant.license}</span>
             </div>
@@ -1137,14 +1130,10 @@
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <a
-                  href={primaryUrl(v)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick={() => trackEvent('repo_click', v.category)}
+                  href={projectPath(v)}
                   class="inline-flex items-center gap-1 font-mono font-semibold text-sm text-[var(--fg)] no-underline group-hover:text-[var(--primary)] group-hover:underline"
-                  title={primaryLinkTitle(v)}
                 >
-                  {v.name}<span class="text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" aria-hidden="true">↗</span>
+                  {v.name}
                 </a>
                 {#if isNew}
                   <span class="px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold uppercase bg-[var(--emerald)]/20 text-[var(--emerald)] border border-[var(--emerald)]/40">
@@ -1268,13 +1257,10 @@
                 <th class="p-2 text-left bg-[var(--secondary)] font-mono">
                   <div class="flex items-center gap-2 flex-wrap">
                     <a
-                      href={primaryUrl(pv)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onclick={() => trackEvent('repo_click', pv.category)}
+                      href={projectPath(pv)}
                       class="no-underline hover:underline"
                     >
-                      {pv.name} ↗
+                      {pv.name}
                     </a>
                     {#if pv.demo}
                       <a

@@ -1,0 +1,26 @@
+---
+// Category and project pages: BaseLayout plus the same visit and click counting as the home page.
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+---
+
+<BaseLayout {...Astro.props}>
+  <div class="flex flex-col gap-5">
+    <slot />
+  </div>
+</BaseLayout>
+
+<script>
+  import { bucketReferrer, trackEvent } from '../lib/analytics';
+
+  trackEvent('pageview', bucketReferrer(document.referrer, window.location.hostname));
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLElement>('[data-repo-click]');
+    if (link) trackEvent('repo_click', link.dataset.repoClick);
+  });
+</script>

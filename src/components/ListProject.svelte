@@ -10,6 +10,7 @@
   } from '../lib/listing';
   import { platformLabel, primaryUrl } from '../lib/links';
   import { SITE_URL } from '../lib/site';
+  import { projectPath } from '../lib/pages';
   import { trackEvent } from '../lib/analytics';
 
   interface Props {
@@ -163,7 +164,7 @@
 
   let badgeMarkdown = $derived(
     duplicate
-      ? `[![Listed on AlsoBuilt](https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square)](${SITE_URL}/?cat=${duplicate.category})`
+      ? `[![Listed on AlsoBuilt](https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square)](${SITE_URL}${projectPath(duplicate)})`
       : ''
   );
 

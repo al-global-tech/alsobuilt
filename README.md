@@ -1,6 +1,6 @@
 # AlsoBuilt
 
-**Live:** [alsobuilt.pages.dev](https://alsobuilt.pages.dev/) · **Feed:** [`/index.json`](https://alsobuilt.pages.dev/index.json) · **MCP Server:** [`mcp/`](./mcp/README.md)
+**Live:** [alsobuilt.pages.dev](https://alsobuilt.pages.dev/<category>/<slug>/) · **Feed:** [`/index.json`](https://alsobuilt.pages.dev/index.json) · **MCP Server:** [`mcp/`](./mcp/README.md)
 
 **See who's already building your idea.** An open-source, Git-first catalog and collision radar (96+ verified open-source repos — including 38 indie `<5k ★` builds — across 10 categories spanning AI, Hardware & Embedded, Game Dev & Retro, and DevTools) built on **Astro 7 + Svelte 5 + Cloudflare Pages + Cloudflare D1**.
 
@@ -15,10 +15,10 @@
 
 ## Add the README Badge to Your Project
 
-If your repo is listed in AlsoBuilt, feel free to add a badge linking back to your category:
+If your repo is listed in AlsoBuilt, feel free to add a badge linking to your project's page (`/<category>/<slug>/`):
 
 ```markdown
-[![Listed on AlsoBuilt](https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square)](https://alsobuilt.pages.dev/)
+[![Listed on AlsoBuilt](https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square)](https://alsobuilt.pages.dev/<category>/<slug>/)
 ```
 
 ---

@@ -1,0 +1,104 @@
+---
+import ListingLayout from '../../layouts/ListingLayout.astro';
+import { loadCatalog } from '../../lib/catalog';
+import { popularityLabel, sourceLinks } from '../../lib/links';
+import { categoryPath, closestAlternatives, projectPath } from '../../lib/pages';
+import { SITE_URL } from '../../lib/site';
+
+export function getStaticPaths() {
+  const { categories, variants } = loadCatalog();
+  return variants.map((v) => ({
+    params: { category: v.category, slug: v.slug },
+    props: {
+      v,
+      category: categories.find((c) => c.slug === v.category)!,
+      alternatives: closestAlternatives(v, variants)
+    }
+  }));
+}
+
+const { v, category, alternatives } = Astro.props;
+const badge = `[![Listed on AlsoBuilt](https://img.shields.io/badge/AlsoBuilt-listed-6366f1?style=flat-square)](${SITE_URL}${projectPath(v)})`;
+const facts = [
+  ['Form', v.arch],
+  ['AI', v.model],
+  ['License', v.license],
+  ['Stage', v.stage],
+  ['Stack', v.stack],
+  ...(v.price ? [['Price', v.price]] : [])
+];
+const button = 'px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--secondary)]';
+---
+
+<ListingLayout
+  title={`${v.name}: alternatives and details — ${category.name} — AlsoBuilt`}
+  description={v.tagline}
+  path={projectPath(v)}
+>
+  <nav class="text-xs text-[var(--muted)]">
+    <a href="/" class="hover:text-[var(--fg)]">Home</a> ›
+    <a href={categoryPath(category.slug)} class="hover:text-[var(--fg)]">{category.name}</a> › {v.name}
+  </nav>
+
+  <header class="flex flex-col gap-3">
+    <div class="flex items-baseline justify-between gap-3 flex-wrap">
+      <h1 class="m-0 text-2xl sm:text-3xl font-bold tracking-tight">{v.name}</h1>
+      {v.repo && <span class="font-mono text-sm text-[var(--muted)]">{popularityLabel(v)}</span>}
+    </div>
+    <p class="m-0 text-[var(--muted)]">{v.tagline}</p>
+    <div class="flex flex-wrap gap-2">
+      {sourceLinks(v).map((link) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer" class={button} title={link.title} data-source={link.kind} data-repo-click={v.category}>
+          {link.label} ↗
+        </a>
+      ))}
+      {v.demo && (
+        <a href={v.demo} target="_blank" rel="noopener noreferrer" class={button} data-repo-click={v.category}>Demo ↗</a>
+      )}
+    </div>
+  </header>
+
+  <dl class="m-0 grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs">
+    {facts.map(([label, value]) => (
+      <div>
+        <dt class="text-[var(--muted)]">{label}</dt>
+        <dd class="m-0 font-medium">{value}</dd>
+      </div>
+    ))}
+    <div class="col-span-full">
+      <dt class="text-[var(--muted)]">Tags</dt>
+      <dd class="m-0 font-mono">{v.traits.join(' · ')}</dd>
+    </div>
+  </dl>
+
+  {v.lesson && <p class="m-0 text-xs text-[var(--muted)]">Lesson learned: {v.lesson}</p>}
+
+  {alternatives.length > 0 && (
+    <section data-alternatives class="flex flex-col gap-2">
+      <h2 class="m-0 text-base font-semibold">Closest alternatives to {v.name}</h2>
+      <ul class="m-0 p-0 list-none rounded-xl border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)]">
+        {alternatives.map((a) => (
+          <li class="p-4 flex flex-col gap-1">
+            <div class="flex items-baseline justify-between gap-3">
+              <a data-alternative href={projectPath(a.variant)} class="font-semibold hover:text-[var(--primary)]">{a.variant.name}</a>
+              <span class="font-mono text-[11px] text-[var(--muted)] whitespace-nowrap">{popularityLabel(a.variant)}</span>
+            </div>
+            <p class="m-0 text-xs text-[var(--muted)]">{a.variant.tagline}</p>
+            {a.shared.length > 0 && <div class="font-mono text-[10px] text-[var(--muted)]">shares: {a.shared.join(', ')}</div>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="flex flex-col gap-3 text-xs">
+    <p class="m-0">
+      Building something like this?
+      <a href={`/?cat=${v.category}`} class="text-[var(--primary)] font-medium">Check your idea</a>
+    </p>
+    <div class="flex flex-col gap-1">
+      <span class="text-[var(--muted)]">Is this yours? Add this badge to your README:</span>
+      <code class="block select-all break-all rounded-lg border border-[var(--border)] bg-[var(--card)] p-3">{badge}</code>
+    </div>
+  </section>
+</ListingLayout>
