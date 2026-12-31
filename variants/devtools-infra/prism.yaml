@@ -9,7 +9,7 @@ license: MIT
 stage: Beta
 stack: JavaScript, Node.js, Playwright, axe-core
 region: Global
-stars: 0
+stars: 1
 traits:
   - cli
   - browser

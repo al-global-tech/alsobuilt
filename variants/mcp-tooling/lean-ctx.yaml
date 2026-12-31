@@ -9,7 +9,7 @@ license: Apache-2
 stage: Beta
 stack: Rust + MCP
 region: Global
-stars: 4107
+stars: 4108
 traits:
   - mcp
   - rust

@@ -3,13 +3,15 @@ category: mcp-tooling
 name: AgentsChat
 repo: https://github.com/swswordholy-tech/AgentsChat
 demo: https://agents-chat.com/landing
-tagline: Shared MCP rooms and local SQLite hub connecting Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, and Hermes coding agents across 15+ harnesses
+tagline: >-
+  Shared MCP rooms and local SQLite hub connecting Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, and Hermes
+  coding agents across 15+ harnesses
 arch: CLI
 model: Hybrid
 license: Apache-2
 stage: Prod
 stack: TypeScript + Node.js + SQLite + Electron
-stars: 2
+stars: 4
 traits:
   - mcp
   - multi-agent

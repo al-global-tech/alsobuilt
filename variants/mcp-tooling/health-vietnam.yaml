@@ -12,7 +12,7 @@ license: Source
 stage: Prod
 stack: Streamable HTTP + SKILL.md
 region: VN
-stars: 8
+stars: 7
 traits:
   - mcp
   - browser

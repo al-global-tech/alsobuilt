@@ -12,7 +12,7 @@ lesson: >-
   tools.
 stack: Python + .NET
 region: US
-stars: 62033
+stars: 62032
 traits:
   - multi-agent
   - python

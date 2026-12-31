@@ -9,7 +9,7 @@ license: Apache-2
 stage: Prod
 stack: Python + Postgres + pgvector
 region: US
-stars: 25872
+stars: 25877
 traits:
   - multi-agent
   - python
